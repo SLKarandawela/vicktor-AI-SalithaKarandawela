@@ -1,0 +1,91 @@
+# ---- Python basics ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Byte-compiled / C extensions
+*.so
+
+# ---- Django / DRF ----
+# Local DBs (commit only if you really intend to)
+db.sqlite3
+db.sqlite3-journal
+
+# Media & static (if collected/generated at deploy)
+media/
+staticfiles/
+static/
+
+# If using whitenoise collectstatic output path
+static_root/
+
+# Local settings & secrets
+.env
+*.env
+.env.*
+.env.local
+# If you use settings split pattern; commit example template instead
+settings/local.py
+settings/*.local.py
+
+# Django logs
+*.log
+logs/
+
+# Cache
+*.cache
+.cache/
+django_cache/
+
+# ---- Test / tooling ----
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.mypy_cache/
+.pytype/
+.dmypy.json
+.pyre/
+
+# Ruff/Flake8/Pylint
+.ruff_cache/
+.sorbet/
+.pylint.d/
+
+# ---- IDE / OS ----
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+*.iml
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# ---- Docker / Compose (local artifacts) ----
+# Ignore generated volumes or local-only compose overrides
+docker-data/
+docker-compose.override.yml
+
+# ---- Misc ----
+# If you generate OpenAPI/Swagger docs locally
+schema.yaml
+schema.json
+openapi.yaml
+openapi.json
+
+.idea
