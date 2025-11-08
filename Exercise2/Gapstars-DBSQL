@@ -1,0 +1,31 @@
+-DBs and SQL
+
+1 ->
+
+SELECT DISTINCT p.Name
+FROM Project AS p
+WHERE p.FinishedAt p.FinishedAt > CURRENT_DATE;
+
+2 ->
+
+SELECT
+  c.Name AS CompanyName,
+  COUNT(DISTINCT p.IdProject) AS FinishedProjects
+FROM Company AS c
+LEFT JOIN Employee AS e
+  ON e.IdCompany = c.IdCompany
+LEFT JOIN Project AS p
+  ON p.IdEmployee = e.IdEmployee
+ AND p.FinishedAt <= CURRENT_DATE
+GROUP BY c.Name
+ORDER BY c.Name;
+
+3 ->
+
+SELECT DISTINCT c.Name
+FROM Company  AS c
+JOIN Employee AS e ON e.IdCompany = c.IdCompany
+JOIN Project  AS p ON p.IdEmployee = e.IdEmployee
+GROUP BY c.Name, p.Name
+HAVING COUNT(*) >= 2;
+
